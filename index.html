@@ -47,7 +47,10 @@ h1{font-weight:800;font-size:clamp(44px,6.5vw,104px);line-height:.95;letter-spac
 .post .body p,.post .body li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:500}
 .top a{text-decoration:none;font-weight:700}
-.post h2{font-size:clamp(36px,5.5vw,76px);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:.35em 0 .45em;max-width:16ch}
+.post h2{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.6em 0 .45em;white-space:nowrap}
+.head{width:fit-content;max-width:100%;margin:0 auto 32px}
+.head .meta{max-width:none;margin:0}
+@media(max-width:600px){.post h2{white-space:normal;font-size:30px!important}}
 .meta{max-width:640px;margin-bottom:32px}
 .body{max-width:68ch}
 .body p{margin:0 0 1em}
@@ -159,6 +162,14 @@ const posts=[
   Q('The technical aspects are given by AKRSP and the labor and materials are given by the community.','Hafiz Sherali'),
   {t:'audio',src:'hafiz-catalyst.mp3',label:'On the catalyst',at:'32:15',dur:'0:55'},
   Q('The catalyst has to be there for people to come together, resources have to be provided… from communal knowledge to local knowledge and piece the engineering logic together, and an institutional structure… It\'s a mesh that you have to design.','Hafiz Sherali')]},
+{kind:'Interview',title:'The technical framework was not there',date:'Nov 9, 2026',place:'',
+ desc:'Dr. Noman Ahmed, urban planning professor at NED University in Karachi, on how Pakistan has rebuilt after the 2005 earthquake and the 2022 floods.',plate:{say:'The technical framework was not there.'},
+ blocks:[P('Dr. Noman Ahmed is an urban planner and professor in Karachi who has consulted for international agencies, NGOs and government, and written books on Karachi\'s water supply and land. We asked him where community voices get lost in reconstruction, and what has made participation real rather than symbolic.'),
+  P('He walked us through how Pakistan has rebuilt. After the 2005 earthquake in Azad Kashmir and KP, a three-stage subsidy released money as each part of a house was finished: plinth, then walls and columns, then roof. It became the benchmark and was repeated in Awaran, Balochistan after 2013. After the 2022 floods, the Sindh People\'s Housing Initiative has rebuilt about two million homes, one of the largest rehabilitation efforts anywhere, but in heavily standardized forms with little sensitivity to how people built before.'),
+  Q('We found that while local building practices could be possible, the technical framework was not there.','Dr. Noman Ahmed'),
+  L(['Karachi\'s Urban Resource Center brought masons to the city for four to six weeks of training in bamboo, wood and mud. Many later became self-employed contractors.','Homes rebuilt in "alien materials", like light-gauge steel, were often left empty.','People in Mansehra refused to move even to safer sites, because they did not trust that they would keep their land.','Gilgit-Baltistan is the strongest example of indigenous practice being kept, with AKAH supporting local materials with seismic upgrades.']),
+  Q('The final decision obviously lay with the government because the release of funding was obviously contingent upon the type of materials that were being used.','Dr. Noman Ahmed'),
+  P('When we described a material database, his answer was that social mobilization, flexible timelines and a dependable local institutional framework matter more than any standardized tool. We took that as a push to amplify practices that already work rather than bring in a new framework.')]},
 {kind:'Interview',title:'The solutions are small',date:'Nov 13, 2026',place:'ORA Architecture, Hunza',
  desc:'Waseem Jamal on stabilized mud block, a clay house that survived an earthquake, and why people need an alternative before they can switch.',plate:{img:'ora-3-poster.jpg'},
  blocks:[P('Waseem studied at NCA, worked in Istanbul, then came home to Hunza and co-founded ORA with classmates. They call their approach "critically regional": traditional materials and techniques with a modern use of space. Plan first, then materials, then elevation.'),
@@ -167,6 +178,15 @@ const posts=[
   Q('If you offer no alternative, people can\'t switch.','Waseem Jamal'),
   Q('We all know the problems; the solutions are small.','Waseem Jamal'),
   P('When Caroline described a database that combines engineering evidence, environmental performance, cultural meaning and generational knowledge, he said it fits the need: people are being convinced, but slowly.')]},
+{kind:'Interview',title:'Hands carry cultural memory',date:'Nov 14, 2026',place:'',
+ desc:'Artist Shehrbano Salahuddin, who weaves brass, copper and steel like textile, on slow making, tradition and technology.',plate:{say:'Looking back and looking forward at the same time.'},
+ blocks:[P('Shehrbano trained in fine art and maths at Smith College and architecture at Pratt, then left architecture for more freedom. In 2019 she began with a copper charpai prototype and became absorbed in the material itself, treating metal as textile and mixing brass, copper and steel. Patterns from charpais, sacred geometry and Islamic geometry followed.'),
+  Q('The hands are what bring that tradition in, because they carry that cultural memory naturally, like, without thinking.','Shehrbano Salahuddin'),
+  P('She had never woven before, so she brought in a weaver who had apprenticed on charpais, and they developed the method together. Her team of four works in a two-room studio in Lahore and made their own tools. Preparing the metal takes the longest; alone she would make about one piece every eight months. Metal limits you to an X and Y grid, so she learned "what it naturally wants to do."'),
+  Q('Weaving is as old as it gets. So there is this kind of a tension between something that\'s ancestral and then something that\'s futuristic. So you\'re kind of looking back and looking forward at the same time.','Shehrbano Salahuddin'),
+  P('This connected to our work on rebuilding after disaster, which is always rushed. People reach for fast fixes like 3D printing, she said, but in Pakistan a balance between available technology and human hands fits better.'),
+  Q('To me, craft is, like, especially in our part of the world, it\'s a very communal thing. It always has been.','Shehrbano Salahuddin'),
+  P('She invited us to her studio in Gulberg in January to try weaving metal, and introduced us to Atiq Ahmed, an architect in Lahore\'s conservation movement whom we spoke to on November 23.')]},
 {kind:'Event',title:'Land as Archive',date:'Nov 14, 2026',place:'New York',
  desc:'A panel by Embodied Earth on how artists archive the land, a detour past the Pakistan consulate, and our first vision drafted on a rock in Central Park.',plate:{img:'archive-window.jpg'},
  blocks:[P('We went to New York for the Land as Archive panel by Embodied Earth, where we heard artists talk about how they archive the land in their practice. The panel brought together sTo Len, E. Saffronia Downing, Rose Malenfant and Chyna Cassell.'),
@@ -191,6 +211,15 @@ const posts=[
   Q('We need an archive of the local building knowledge. We have that knowledge but it\'s not documented.','Waseem Abbas'),
   L(['Recovery decisions are made collectively by village, women\'s and local support organisations, not by single households.','Knowledge passes on the job: community members work alongside AKRSP engineers.','More than 140,000 people trained since the programme began.']),
   P('He offered to connect us with senior engineers and set up focus groups with community organisations in January, and suggested Ghizer, Ghanche and Shigar as the most disaster-prone districts to visit.')]},
+{kind:'Interview',title:'Like a braid, not a hierarchy',date:'Nov 17, 2026',place:'',
+ desc:'Artist and researcher Julie Lænkholm on her symposium about a mountain in Seyðisfjörður, Iceland, and weaving science and embodied knowledge together.',plate:{say:'Like a braid rather than a hierarchy.'},
+ blocks:[P('Julie is doing a practice-based PhD at the University of Copenhagen. Her research centres on Strandartindur, the mountain above Seyðisfjörður in East Iceland, which became the most monitored mountain in the country after the 2020 landslides. She spent a full year living in the town to avoid "parachute" research.'),
+  P('Her symposium brought scientists, local knowledge holders and artists into one room as a "collective weaving". A second-generation lighthouse keeper who reads the weather by feel spoke alongside climate physicists. She opened by welcoming disagreement, gave embodied knowledge slightly more time than science, and delivered invitations door to door with mountain tea. The day ended with a walk on the mountain.'),
+  Q('To weave embodied knowledge and scientific knowledge like a braid rather than it be a hierarchy.','Julie Lænkholm'),
+  Q('I want the fear that people have to be remediated by science.','Julie Lænkholm'),
+  L(['Build relationships slowly: tea, the pool, everyday life alongside people.','Embodied knowledge holders often don\'t recognise their knowledge as knowledge, so approach them differently from academics.','Hold space for contradiction, emotion and awkward silence.','Trust the process even before institutions validate it.']),
+  Q('When I create artwork, it is the circumstance of something new to occur.','Julie Lænkholm'),
+  P('Her question back to us: how are local knowledge holders involved in shaping the research questions themselves? One ripple from her symposium is a local participant now writing a book for her grandchildren on reading the weather.')]},
 {kind:'Exhibit',title:'What local knowledge do you carry?',date:'Nov 17, 2026',place:'MDE science fair',
  desc:'A whiteboard question and a video of interview quotes at the MDE science fair for all the IDEP projects.',plate:{img:'fair-whiteboard-2.jpg'},
  blocks:[P('MDE hosted a science fair exhibit for all the IDEP projects and where they are at. We made a video of quotes from our interviews, and asked people to write on a whiteboard what local knowledge they carry.'),
@@ -242,6 +271,15 @@ const posts=[
   P('He introduced passive solar double glazing there with about 100 local workers, no copyright and full knowledge transfer. Two thermometer readings convinced them, and they now build it into their own homes. Compare that with heritage houses in Kabul that were beautifully restored and won awards, but no one asked who owned them. Rents tripled and every tenant was displaced.'),
   L(['Use infographics, short videos, animation and physical scale models. That is not dumbing down; it is making knowledge readable to people who have never read a construction drawing.','Pick two to four knowledge fields tied to the built environment. Water alone would be too complex.','If locals get two or three actionable things that add value to their practice, the project is a success.']),
   P('He also told us to bring woollens and a thermos of hot water above 1,500 metres for January.')]},
+{kind:'Interview',title:'Old is not backwards',date:'Nov 26, 2026',place:'',
+ desc:'Anila Naeem, chair of Architecture and Planning at NED University, on the Manchar Lake houseboats and documentation a community can actually use.',plate:{say:'Old is not backwards.'},
+ blocks:[P('Anila is an architect and heritage conservation specialist who chairs the Department of Architecture and Planning at NED University in Karachi and leads its Heritage Cell. She was Secretary General of ICOMOS Pakistan from 2005 to 2020. Her work has shifted from dry inventories of buildings towards the intangible heritage and knowledge that communities hold.'),
+  P('At Manchar Lake on the Indus, her team found the last 44 surviving houseboats of a displaced fishing community. The first grant paid for documentation only. The second paid for repairs and new builds: eight fishing boats and two houseboats, all built by local craftsmen with traditional techniques. Whenever the team suggested changes, the craftsmen had grounded reasons to say no.'),
+  Q('Old is not backwards.','Anila Naeem'),
+  P('Young people who had never seen a boat built became convinced of the value of their own tradition. Families who had moved onto land lost their homes in the floods, while the boats survived.'),
+  L(['Literacy in the community is close to zero, so they made six free YouTube documentaries: the houseboat, the fishing boat, chitarkari carving, and restoration.','A book with QR codes linking to the films is due at the end of 2026.','It took six to eight months to earn real trust. Communities fear researchers will take their knowledge and give the contracts to outsiders.','Be clear about what the community gets back, and follow through.']),
+  Q('What still holds meaning and what can be given away with?','Anila Naeem'),
+  P('Her advice for our record: pair technical documentation with narration or a craft demonstration on video, instead of a dry inventory form.')]},
 {kind:'Interview',title:'It remained in the book',date:'Dec 1, 2026',place:'Lahore',
  desc:'Conservation architect Yasmin Cheema on the heritage inventory she prepared for the Northern Areas, and why it never reached the people it was for.',plate:{say:'The knowledge remains in books.'},
  blocks:[P('Yasmin Cheema was the first woman to study architecture in Pakistan, at NCA. She studied conservation at METU, taught at Bilkent, and founded the Conservation and Rehabilitation Center in 1995. From 2000 to 2006 she prepared an inventory of the tangible and intangible heritage of the Northern Areas, now Gilgit-Baltistan, for the Aga Khan Cultural Service. It is exactly the kind of institutional documentation our question starts from.'),
@@ -311,12 +349,18 @@ function show(){
  const p=posts[i],prev=posts[i-1],next=posts[i+1];
  home.hidden=true;view.hidden=false;
  view.innerHTML=`<article class="band post"><div class="top"><a href="#">← All entries</a><span>${p.n} / ${pad(posts.length-1)}</span></div>
- <h2>${esc(p.title)}</h2>
- <div class="meta"><div class="row last"><b>${p.kind}</b><span>${p.date}</span></div></div>
+ <div class="head"><h2>${esc(p.title)}</h2>
+ <div class="meta"><div class="row last"><b>${p.kind}</b><span>${p.date}</span></div></div></div>
  ${p.blocks.map(block).join('')}
  <nav class="pager">${prev?`<a href="#post-${prev.n}">← ${prev.n} ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a href="#post-${next.n}">${next.n} ${esc(next.title)} →</a>`:'<span></span>'}</nav></article>`;
- window.scrollTo(0,0);wirePlayers(view);
+ window.scrollTo(0,0);wirePlayers(view);fitTitle();
 }
+function fitTitle(){
+ const h=view.querySelector('.post h2'),art=view.querySelector('.post');if(!h||innerWidth<=600)return;
+ const cs=getComputedStyle(art),room=art.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ let s=44;h.style.fontSize=s+'px';while(h.scrollWidth>room&&s>18){s-=1;h.style.fontSize=s+'px'}
+}
+addEventListener('resize',fitTitle);
 addEventListener('hashchange',show);show();
 }
 </script>
