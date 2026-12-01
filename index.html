@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thesis Field Notes</title>
+<style>
+/* VOICE everyday, a studio log kept in public
+   IDEA an index of numbered entries, like a specimen catalogue (after stealing.rocks)
+   PICTURE each entry's own media: photos, video stills, waveform plates for interviews
+   COLOUR pure white ground, #2642F7 for all text, rules and details, pale blue plates
+   TYPE Inter 800 masthead + Inter text
+   LAYOUT masthead, then four entry columns in rows; 2 cols at 720, 1 on phone */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--ink:#2642F7;--soft:#eaedfe;--mid:#a9b5fc;--rule:#2642F7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:24px;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;tab-size:4;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(2.2vw,16px,env(safe-area-inset-left,0px));padding-right:max(2.2vw,16px,env(safe-area-inset-right,0px))}
+h1{font-weight:800;font-size:clamp(44px,6.5vw,104px);line-height:.95;letter-spacing:-.04em;margin:0 0 .25em}
+.tag{font-size:14px;line-height:1.45;margin:0;max-width:70ch}
+.tag small{display:block;font-size:13px;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.5vw,44px);row-gap:clamp(48px,6vw,96px)}
+.num{font-size:clamp(30px,3vw,44px);font-weight:400;letter-spacing:-.03em;line-height:1;margin:0 0 12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;border-top:1px solid var(--rule);padding:12px 0}
+.row b{font-weight:700}
+.row.last{border-bottom:1px solid var(--rule);margin-bottom:16px}
+.row.one{grid-template-columns:minmax(0,1fr)}
+.entry .row{font-size:.75rem;line-height:1rem}
+@media(min-width:768px){.entry .row{font-size:.875rem;line-height:1.25rem}}
+.entry{text-decoration:none;display:flex;flex-direction:column}
+.entry .desc{flex:1}
+.entry:hover .plate{transform:translateY(-4px)}
+.entry:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.plate{background:var(--soft);border-radius:6px;aspect-ratio:16/10;overflow:hidden;transition:transform .25s;position:relative}
+.plate img{width:100%;height:100%;object-fit:cover;display:block}
+.plate svg{width:100%;height:100%;display:block}
+.plate .who{position:absolute;left:16px;right:16px;bottom:14px;font-weight:700;font-size:15px}
+.plate .say{position:absolute;inset:0;padding:18px;font-size:clamp(17px,1.5vw,22px);line-height:1.15;letter-spacing:-.02em;font-weight:500;display:flex;align-items:flex-end}
+.plate .badge{position:absolute;top:12px;left:12px;background:var(--bg);font-size:13px;font-weight:700;padding:3px 9px;border-radius:20px}
+.more{display:inline-block;margin-top:12px;font-weight:700;font-size:15px}
+/* post */
+.post{max-width:1120px}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:500}
+.top a{text-decoration:none;font-weight:700}
+.post h2{font-size:clamp(36px,5.5vw,76px);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:.35em 0 .45em;max-width:16ch}
+.meta{max-width:640px;margin-bottom:32px}
+.body{max-width:68ch}
+.body p{margin:0 0 1em}
+.body ul{margin:0 0 1em;padding-left:1.2em}
+.body li{margin-bottom:.3em}
+.q{margin:36px 0;max-width:30ch;font-size:clamp(24px,2.6vw,34px);line-height:1.18;letter-spacing:-.02em;font-weight:500}
+.q cite{display:block;font-style:normal;font-size:15px;font-weight:700;letter-spacing:0;margin-top:10px}
+.gallery{columns:3 260px;column-gap:14px;margin:28px 0}
+.gallery figure{margin:0 0 14px;break-inside:avoid}
+.gallery img{display:block;width:100%;border-radius:6px;cursor:zoom-in;background:var(--soft)}
+figcaption{font-size:14px;margin-top:6px}
+.player{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0;margin:28px 0;max-width:860px}
+.ptitle{font-size:15px;font-weight:700;margin-bottom:10px}
+.ptitle span{font-weight:400}
+.pline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
+.pbtn{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.pbtn:hover,.pbtn.on{background:var(--ink);color:var(--bg)}
+.pbtn svg{width:18px;height:18px;fill:currentColor}
+.wave{display:flex;align-items:center;gap:2px;height:48px;cursor:pointer}
+.wave i{flex:1;background:var(--mid);border-radius:1px}
+.wave i.on{background:var(--ink)}
+.time{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.pnote{font-size:14px;margin-top:10px}
+.video{margin:28px 0;max-width:1000px}
+.video video{width:100%;display:block;border-radius:6px;background:var(--soft)}
+.vrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0}
+.vrow video{width:100%;border-radius:6px;display:block;background:var(--soft)}
+.links{border-top:1px solid var(--rule);padding-top:12px;margin:28px 0;font-size:15px;max-width:68ch}
+.links a{display:block;font-weight:700;margin-bottom:6px;overflow-wrap:anywhere}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding-top:14px;margin-top:48px;font-weight:700}
+.pager a{text-decoration:none}
+.lb{position:fixed;inset:0;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:24px;z-index:9;cursor:zoom-out}
+.lb img{max-height:92vh;max-width:100%;border-radius:6px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.plate{aspect-ratio:16/10}.vrow{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.plate{transition:none}}
+</style>
+</head>
+<body>
+
+<div id="home">
+  <header class="band">
+    <h1>Field<br>Notes</h1>
+    <p class="tag">A working log of Rifaa and Caroline's thesis on how the building knowledge Gilgit-Baltistan already holds can reach the people who rebuild after floods.<small>(Also a place for field recordings, footage and things we don't want to forget)</small></p>
+  </header>
+  <main class="band"><div class="grid" id="grid"></div></main>
+</div>
+<div id="postview" hidden></div>
+<div class="lb" id="lb" hidden><img alt=""></div>
+
+<script>
+{
+const M='media/';
+const P=(x)=>({t:'p',x}), Q=(x,who)=>({t:'q',x,who}), L=(items)=>({t:'ul',items});
+const posts=[
+{kind:'Studio',title:'Where it started',date:'Sep 14, 2026',place:'MDE studio, Cambridge',
+ desc:'First meeting. A week of brain dumps, clusters and actor maps to find the problem we actually wanted to work on.',plate:{say:'How do communities rebuild after disaster, historically?'},
+ blocks:[P('Our first meeting set a rhythm we kept for the first weeks: Monday brain dump, Tuesday cluster and problem statement, Wednesday systems maps and actor map, Sunday presentation.'),
+  P('By September 16 we had a set of questions we kept coming back to:'),
+  L(['"Rebuilding the right way": how do communities rebuild after disaster, historically?','What happens to the debris after a disaster?','Where is environmental knowledge also cultural knowledge?','What does regenerative mean in different contexts?','Where is permanence not the norm?']),
+  P('The working title that came out of it: Rebuild with What Remains.')]},
+{kind:'Interview',title:'What makes a home a home',date:'Oct 21, 2026',place:'Gilgit, Hunza Valley',
+ desc:'Samsaam Ali Baig, a Gilgit native interning at AKAH, on floods, staying put, and homes that hold summer heat into winter.',plate:{who:'Samsaam Ali Baig'},
+ blocks:[P('Samsaam grew up in Gilgit and is interning with the Aga Khan Agency for Habitat. He walked us through what a flood does beyond the water: land damage that wipes out a season of agriculture and income, school bridges washed out, and villages crossing rivers with pulley systems until the roads come back.'),
+  {t:'audio',src:'samsaam-home.mp3',label:'Samsaam on home',at:'24:10',dur:'1:25'},
+  Q('What makes a home a home? Our community, the people.','Samsaam Ali Baig'),
+  P('He also explained why people don\'t leave even when they are told to. Families have lived in the same place for centuries, and ancestral land is the one asset they hold.'),
+  {t:'audio',src:'samsaam-stay.mp3',label:'On not wanting to move',at:'16:30',dur:'0:40'},
+  Q('This is just the beginning.','Samsaam, on the floods'),
+  P('What stayed with us: traditional homes keep heat captured in summer through the winter, while new homes lack insulation, so families burn more local wood to stay warm, which drives deforestation. Contractors usually go with the cheapest material or the one they already know.')]},
+{kind:'Interview',title:'Three-hundred-year-old houses',date:'Oct 26, 2026',place:'Gilgit, Hunza Valley',
+ desc:'Samina on kaccha and pakka makaan, a corner-stone technique that has been lost, and where building knowledge actually lives now.',plate:{who:'Samina'},
+ blocks:[P('Most of this conversation was in Urdu. Samina described the difference between kaccha makaan and pakka makaan, and pointed out that homes 300 to 400 years old, built with local materials, are still standing.'),
+  P('She described a traditional technique using specialized corner stones that has been lost, and how stone construction is dying out because the skilled labour is going with it.'),
+  {t:'audio',src:'samina-transfer.mp3',label:'Samina on passing knowledge on',at:'1:12:00',dur:'1:45',note:'Mostly in Urdu.'},
+  Q('How do we transfer our indigenous wisdom?','Samina'),
+  P('Her point was that the knowledge of local building now sits in forts, books, historians, old libraries and museums. It does not sit with people, so it does not continue.')]},
+{kind:'Interview',title:'Grandmas and grandpas are the knowledge holders',date:'Oct 27, 2026',place:'Gilgit, Hunza Valley',
+ desc:'Didar Ali of Climate Forward Pakistan and Glacier School on the gap between elders at home and young people in the cities.',plate:{who:'Didar Ali'},
+ blocks:[P('Didar leads policy research at Climate Forward Pakistan and works on Glacier School, which brings students, trainers and mountain communities together around climate science and lived environmental knowledge in Gilgit-Baltistan and Chitral. His own village flooded in 2010.'),
+  {t:'audio',src:'didar-elders.mp3',label:'Didar on intergenerational knowledge',at:'16:40',dur:'2:00'},
+  Q('Grandmas and grandpas are knowledge holders that still exist who have this knowledge… I haven\'t seen any work happening on this intergenerational knowledge transfer and then transfer back into the community.','Didar Ali'),
+  Q('We are in the cities and our elders are back home, so there\'s a constant lack of communication and coordination.','Didar Ali'),
+  P('He traced the shift to concrete to a desire for modernization and to the Karakoram Highway, which brought new materials in. Homes built by elders were well adapted to the needs of their time. There is still no government climate department specific to Gilgit-Baltistan.'),
+  P('Our note afterwards: how do we amplify the Glacier School mandate, and help build a systematic, digital approach to it?')]},
+{kind:'Interview',title:'Which is right, indigenous or scientific?',date:'Oct 30, 2026',place:'Hunza',
+ desc:'Asif Khan, a youth climate advocate from Hunza, on knowledge dying with its mentors and research that never comes back to the valley.',plate:{who:'Asif Khan'},
+ blocks:[P('Asif has spent most of his life in the mountains, and has worked on indigenous knowledge of medicinal plants and how it passes between generations. He compared Hunza with mountain communities in Tajikistan.'),
+  P('He described knowledge that is not bound to a family but passed from mentor to student, and how it dies with the mentor. Now, he said, only the elders know.'),
+  {t:'audio',src:'asif-which.mp3',label:'Asif on two kinds of knowledge',at:'18:20',dur:'0:50'},
+  Q('We don\'t know which is right, indigenous knowledge or scientific, but it is important that it is not lost.','Asif Khan'),
+  Q('People got exposed to science and now all of a sudden they don\'t believe in indigenous knowledge.','Asif Khan'),
+  {t:'audio',src:'asif-share.mp3',label:'On sharing research with locals',at:'42:20',dur:'1:10'},
+  P('Our takeaway: the modes of transfer he described belong in our theory of change. People like Asif are already doing this work in one-off projects, so the will is there.')]},
+{kind:'Interview',title:'How small you are in the mountains',date:'Nov 4, 2026',place:'AKAH, Gilgit-Baltistan',
+ desc:'Tahir and Ayesha of the Aga Khan Agency for Habitat on living patterns, people who won\'t leave, and modernity arriving too fast.',plate:{who:'Tahir and Ayesha, AKAH'},
+ blocks:[P('Tahir introduced his role at AKAH, and Ayesha talked about the workshops where residents realised they had been behaving like tourists in their own city.'),
+  {t:'audio',src:'ayesha-culture.mp3',label:'Ayesha on living patterns',at:'12:10',dur:'2:00'},
+  Q('Culture is not just what you see, it\'s living patterns.','Ayesha'),
+  P('Tahir spoke about people refusing to leave their homes and what happens when they do. Modernization came too quickly, and now building practices have to be revisited. Time and climate, he said, are guiding people on how to live appropriately.'),
+  Q('I want to see this place not ruined by modernity… the people here don\'t have decision making power anymore.','Tahir'),
+  {t:'audio',src:'tahir-small.mp3',label:'Tahir on what visitors should know',at:'1:03:35',dur:'2:00'},
+  Q('I wish everyone could understand how small they are in the midst of the mountains and how that humbles you.','Tahir')]},
+{kind:'Interview',title:'It\'s a mesh that you have to design',date:'Nov 6, 2026',place:'Karachi',
+ desc:'Architect Hafiz Sherali, 16 years with AKDN, on why communities don\'t move and who owns which part of rebuilding.',plate:{who:'Hafiz Sherali'},
+ blocks:[P('Hafiz is an architect and urban planner in Karachi. He spent 16 years with AKDN, chaired AKPBS, directed AKCS, and taught disaster resilient design at the GSD.'),
+  P('On why communities don\'t move: ancestral burial grounds anchor families to the land, and there has been no land reform, documentation, demarcation or titling in northern Pakistan.'),
+  {t:'audio',src:'hafiz-ownership.mp3',label:'Hafiz on who owns the decisions',at:'21:45',dur:'1:45'},
+  Q('The technical aspects are given by AKRSP and the labor and materials are given by the community.','Hafiz Sherali'),
+  {t:'audio',src:'hafiz-catalyst.mp3',label:'On the catalyst',at:'32:15',dur:'0:55'},
+  Q('The catalyst has to be there for people to come together, resources have to be provided… from communal knowledge to local knowledge and piece the engineering logic together, and an institutional structure… It\'s a mesh that you have to design.','Hafiz Sherali')]},
+{kind:'Interview',title:'The solutions are small',date:'Nov 13, 2026',place:'ORA Architecture, Hunza',
+ desc:'Waseem Jamal on stabilized mud block, a clay house that survived an earthquake, and why people need an alternative before they can switch.',plate:{img:'ora-3-poster.jpg'},
+ blocks:[P('Waseem studied at NCA, worked in Istanbul, then came home to Hunza and co-founded ORA with classmates. They call their approach "critically regional": traditional materials and techniques with a modern use of space. Plan first, then materials, then elevation.'),
+  {t:'vrow',items:['ora-1','ora-2','ora-3'],cap:'Clips of ORA\'s built work, sent by the studio.'},
+  L(['Stabilized mud blocks, made in-house with a little cement, which absorb moisture and reduce winter condensation.','A 2023 clay-block house with a timber structure, no cement or steel, survived an earthquake he put at about magnitude 6.','15 to 20 mature poplars build a small house. Poplar regrows in about 20 years; pine and juniper take hundreds.','Rough rubble masonry is cheaper than chiselled stone. "Stone is expensive" is a stereotype.']),
+  Q('If you offer no alternative, people can\'t switch.','Waseem Jamal'),
+  Q('We all know the problems; the solutions are small.','Waseem Jamal'),
+  P('When Caroline described a database that combines engineering evidence, environmental performance, cultural meaning and generational knowledge, he said it fits the need: people are being convinced, but slowly.')]},
+{kind:'Event',title:'Land as Archive',date:'Nov 14, 2026',place:'New York',
+ desc:'A panel by Embodied Earth on how artists archive the land, a detour past the Pakistan consulate, and our first vision drafted on a rock in Central Park.',plate:{img:'archive-window.jpg'},
+ blocks:[P('We went to New York for the Land as Archive panel by Embodied Earth, where we heard artists talk about how they archive the land in their practice. The panel brought together sTo Len, E. Saffronia Downing, Rose Malenfant and Chyna Cassell.'),
+  {t:'img',items:[['archive-window.jpg','Embodied Earth'],['archive-flyer.jpg','The programme']]},
+  P('We got to speak with sTo Len, artist in residence at the NYC Department of Sanitation. He digitized the department\'s archive videos and had them played on the TVs in offices across the city. It was fascinating to hear that people felt seen by these archives, and to hear how people think about the role of an archive in their practice.'),
+  P('On the walk from a coffee shop (with the most interesting crowd of New Yorkers we got to speak to) to Central Park, we stumbled upon the Pakistan consulate.'),
+  {t:'img',items:[['consulate-1.jpg','Consulate General of Pakistan, 12 E 65th St'],['consulate-2.jpg','Permanent Mission of Pakistan to the UN']]},
+  P('In the sun of that Sunday afternoon, on a rock in Central Park, we drafted our first vision for what this archive, tool, record or library should be like and contain.'),
+  {t:'img',items:[['park-1.jpg','The first sketch'],['park-2.jpg','Central Park'],['park-3.jpg','Field equipment']]},
+  {t:'links',items:[['Land as Archive event page','https://www.embodiedearth.org/events/land-as-archive-synthesizing-environmental-personal-and-political-histories'],['sTo Len at DSNY','https://www.stoishere.com/dsny']]}]},
+{kind:'Prototype',title:'V1: The Hunza House',date:'Nov 16, 2026',place:'Cambridge',
+ desc:'Our first digital tool. You enter through a single traditional home and explore it by part or by material.',plate:{img:'hunza-house-poster.jpg'},
+ blocks:[P('So what does the tool look like? Our first attempt was the Hunza House. You enter through a single traditional home and explore it by part or by material, and each element opens into its history, how it is built, and who holds that knowledge.'),
+  {t:'video',src:'hunza-house.mp4',cap:'Walking through the Hunza House prototype.'},
+  P('What this version helped us begin to understand:'),
+  L(['A single house is an intuitive way in. People immediately knew where to click and what a roof or a wall meant to them.','One house can\'t stand for a region. Building practice changes across valleys, and a single typology hides that range.','We need to design for specific users. Our primary user is the architect, who needs information that already exists but isn\'t in one place; our second is the climate youth advocate.'])]},
+{kind:'Interview',title:'Engineers in their own capacity',date:'Nov 17, 2026',place:'',
+ desc:'Waseem Abbas of the Aga Khan Rural Support Programme on village and women\'s organisations, in-kind building, and why indigenous techniques are fading.',plate:{say:'They are not university graduates, but they are engineers.'},
+ blocks:[P('AKRSP has worked in Gilgit-Baltistan and Chitral since 1982 and has built more than 4,700 pieces of community infrastructure: irrigation channels, roads, bridges and pony tracks. Waseem walked us through how it works. Village and women\'s organisations are the core platform, and communities share 20 to 30 percent of the cost in kind, in local stone, timber, earth and labour.'),
+  Q('They are not university graduates, but they are engineers… They have the contextual knowledge… the expertise that has traveled through generations.','Waseem Abbas'),
+  P('Before 1982, infrastructure here was built entirely on indigenous knowledge. Now those techniques are slowly fading, pushed out by the speed of concrete, donor compliance standards and the status of modern materials. Decisions about construction and land still lean towards men, which he flagged as worth exploring in our research.'),
+  Q('We need an archive of the local building knowledge. We have that knowledge but it\'s not documented.','Waseem Abbas'),
+  L(['Recovery decisions are made collectively by village, women\'s and local support organisations, not by single households.','Knowledge passes on the job: community members work alongside AKRSP engineers.','More than 140,000 people trained since the programme began.']),
+  P('He offered to connect us with senior engineers and set up focus groups with community organisations in January, and suggested Ghizer, Ghanche and Shigar as the most disaster-prone districts to visit.')]},
+{kind:'Exhibit',title:'What local knowledge do you carry?',date:'Nov 17, 2026',place:'MDE science fair',
+ desc:'A whiteboard question and a video of interview quotes at the MDE science fair for all the IDEP projects.',plate:{img:'fair-whiteboard-2.jpg'},
+ blocks:[P('MDE hosted a science fair exhibit for all the IDEP projects and where they are at. We made a video of quotes from our interviews, and asked people to write on a whiteboard what local knowledge they carry.'),
+  {t:'img',items:[['fair-whiteboard-1.jpg','Writing on the board'],['fair-whiteboard-2.jpg','The setup'],['fair-3.jpg','Answers by the end of the day']]},
+  P('From local parking spots to family recipes to where water used to flow, people at first didn\'t know if they held valuable local knowledge, and then slowly started to remember. It showed us that every person holds local understanding that is not minor. It also let us watch how people process the question, and what they hold on to from their own surroundings and homes.'),
+  {t:'video',src:'idep-quotes.mp4',cap:'IDEP Quotes, the video we showed at the fair.'}]},
+{kind:'Archive',title:'Frame by frame at the light table',date:'Nov 18, 2026',place:'Aga Khan Documentation Center, MIT',
+ desc:'Slides of homes in northern Pakistan, taken decades ago and never indexed in a way a builder or architect could search.',plate:{img:'akdc-loupe.jpg'},
+ blocks:[P('We went to the Aga Khan Documentation Center at MIT and went through slides of homes in northern Pakistan on the light table, frame by frame. These photographs were taken decades ago, and many have never been indexed in a way a builder or an architect could search.'),
+  {t:'img',items:[['akdc-looking.jpg','At the light table'],['akdc-loupe.jpg','Slides from the Aga Khan Program'],['akdc-lighttable.jpg','Slides and their paper field logs']]},
+  P('We saw many projects from a studio class sponsored by the GSD and MIT in the 1980s, and slides from student thesis work purely on building in the north. None of it was digitized, and all the logs were on paper with field notes. We were able to get the images digitized, but the records and their descriptions still had to be labelled and transcribed by hand.'),
+  {t:'video',src:'digitizing-archive.mp4',cap:'Matching slides to their handwritten records.'}]},
+{kind:'Interview',title:'Who told you which story?',date:'Nov 20, 2026',place:'Harvard GSD',
+ desc:'Hanif Kara, Professor of Architectural Technology, on carrying structural evidence without flattening the cultural knowledge beside it.',plate:{say:'Look at the future through history.'},
+ blocks:[P('We asked Hanif to push on the engineering side: whether a record like ours can carry real structural evidence without flattening the cultural knowledge next to it, and where he has seen conservation practice get that balance right or wrong.'),
+  Q('Who told you which story, and how do you embed that into a process?','Hanif Kara'),
+  L(['The locals hold the knowledge. Allow the architect to do better.','What does it mean to modernize without losing culture?','Model where materials come from and where people find them.','Build a priority list based on the needs of the people.','You should aim to bring a tool for everyone.']),
+  Q('Look at the future through history.','Hanif Kara'),
+  P('He pointed us to Marina Tabassum\'s housing work for the Rohingya and to Anne Feenstra, whom we spoke to a week later.')]},
+{kind:'Prototype',title:'V2: Maqaami',date:'Nov 22, 2026',place:'Cambridge',
+ desc:'A library of the ways houses are built across Gilgit-Baltistan, organized the way a builder thinks about a building.',plate:{img:'maqaami-v2-poster.jpg'},
+ blocks:[P('The Hunza House led us to the next version, which is a library. Maqaami is an archive of the ways houses are built across Gilgit-Baltistan, from roofs and ceilings to walls and foundations, organized the way a builder thinks about a building.'),
+  {t:'video',src:'maqaami-v2.mp4',cap:'Maqaami v2.'},
+  P('We want it to be operational and alive: a living document that is open to contribution and that leads by example, where each entry holds the cultural record and the engineering evidence side by side.')]},
+{kind:'Pin-up',title:'Archive, library or record?',date:'Nov 24, 2026',place:'MDE studio',
+ desc:'Pin-up feedback: one tool or two, mobile first, and why we stopped calling it an archive.',plate:{say:'Archive, library or record?'},
+ blocks:[P('The pin-up opened a question we\'re still working through: does this need one platform or two? One for institutional legibility, like the Vietnam Soil Atlas, and one for local legibility and community contribution. The Palestine Heirloom Seed Library came up as a middle ground: a properties library plus a community mapping tool.'),
+  Q('People don\'t have shoes, but they got a mobile phone.','Hanif Kara, on why it has to be mobile first'),
+  L(['"Archive" was rejected as a framing: static and inaccessible. "Library" and "record" feel closer.','School versus archive is a useful probe. A school organizes the conditions for learning without making us the teachers.','Existing documentation is siloed, takes months to access and needs insider access.']),
+  P('Next: a knowledge diagram showing how knowledge flows now (siloed, inaccessible, under pressure from development) and how it should flow after the intervention, plus the economic numbers behind why the status quo of rebuilding is failing.')]},
+{kind:'Interview',title:'Two or three things that add value',date:'Nov 26, 2026',place:'',
+ desc:'Anne Feenstra of Sustainable Mountain Architecture on filtering wisdom from nonsense, and making knowledge readable to people who have never seen a construction drawing.',plate:{say:'Ustad Anne, have you lost your mind?'},
+ blocks:[P('Anne is a Dutch architect, founder of Sustainable Mountain Architecture in Kathmandu and a former dean of architecture at CEPT. After the 2015 earthquakes his team used rubble to rebuild, including 1,452 historic tiles for one pavilion. This was our second conversation, and we came back with a much narrower focus on documentation.'),
+  P('His first challenge: not everything handed down is wisdom. Some beliefs are harmful. The job is filtering. On the other side, a youth climate advocate learned from his elder that tasting salt in the riverbed water during the summer melt meant a flood was coming. He only recognised it as an early warning system after studying environmental science.'),
+  Q('Ustad Anne, have you lost your mind?','Builders in Bani Amir, Afghanistan, on double glazing'),
+  P('He introduced passive solar double glazing there with about 100 local workers, no copyright and full knowledge transfer. Two thermometer readings convinced them, and they now build it into their own homes. Compare that with heritage houses in Kabul that were beautifully restored and won awards, but no one asked who owned them. Rents tripled and every tenant was displaced.'),
+  L(['Use infographics, short videos, animation and physical scale models. That is not dumbing down; it is making knowledge readable to people who have never read a construction drawing.','Pick two to four knowledge fields tied to the built environment. Water alone would be too complex.','If locals get two or three actionable things that add value to their practice, the project is a success.']),
+  P('He also told us to bring woollens and a thermos of hot water above 1,500 metres for January.')]},
+{kind:'Interview',title:'It remained in the book',date:'Dec 1, 2026',place:'Lahore',
+ desc:'Conservation architect Yasmin Cheema on the heritage inventory she prepared for the Northern Areas, and why it never reached the people it was for.',plate:{say:'The knowledge remains in books.'},
+ blocks:[P('Yasmin Cheema was the first woman to study architecture in Pakistan, at NCA. She studied conservation at METU, taught at Bilkent, and founded the Conservation and Rehabilitation Center in 1995. From 2000 to 2006 she prepared an inventory of the tangible and intangible heritage of the Northern Areas, now Gilgit-Baltistan, for the Aga Khan Cultural Service. It is exactly the kind of institutional documentation our question starts from.'),
+  Q('The knowledge remains in books and it didn\'t reach the audience it was meant to.','Yasmin Cheema'),
+  P('Her Hunza chapter of the Karakoram book was meant as a central inventory for government bodies and planning. It should have gone straight to the town management organizations in the north. Instead, "it remained in the book."'),
+  Q('No recommendation on modern buildings, no codes, no regulation, so then contractors build ugly architecture.','Yasmin Cheema'),
+  P('Her advice: more pictures, less writing. An illustrated book in local languages, paired with training for craftsmen, and an interdisciplinary team of conservation engineers, planners and materials scientists.'),
+  Q('Excellent idea! Locals can be trained to preserve and map their own heritage.','Yasmin Cheema, on our project'),
+  P('Next steps from the call: visit the AKCSP team in Lahore in January, read her Hunza chapter, and look into the Bibi Jawandi Tomb at Uch Sharif.')]}
+];
+const pad=i=>String(i+1).padStart(2,'0');
+posts.forEach((p,i)=>p.n=pad(i));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const waveSvg=seed=>{let s=seed,b='';for(let i=0;i<40;i++){s=s*16807%2147483647;const h=20+(s/2147483647)*150*Math.sin((i+.5)/40*Math.PI);b+=`<rect x="${22+i*9}" y="${230-h/2}" width="5" height="${h}" rx="2" fill="var(--ink)"/>`}return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}</svg>`};
+const plate=(p,i)=>{const k=p.plate;
+ if(k.img)return `<div class="plate"><img src="${M+k.img}" alt="" loading="lazy">${/Prototype|Exhibit|Archive/.test(p.kind)&&p.blocks.some(b=>b.t==='video')?'<span class="badge">Video</span>':''}</div>`;
+ if(k.who)return `<div class="plate">${waveSvg(7+i*31)}<span class="badge">Audio</span><span class="who">${esc(k.who)}</span></div>`;
+ return `<div class="plate"><div class="say">“${esc(k.say)}”</div></div>`};
+
+document.getElementById('grid').innerHTML=posts.map((p,i)=>i).reverse().map(i=>{const p=posts[i];return `<a class="entry" href="#post-${p.n}">
+ <p class="num">${p.n}</p>
+ <div class="row one"><b>${p.kind==='Interview'?'Interview: ':''}${esc(p.title)}</b></div>
+ <div class="row one"><span>${p.date}</span></div>
+ <div class="row one last desc"><span>${esc(p.desc)}</span></div>
+ ${plate(p,i)}
+ <span class="more">Read more →</span></a>`}).join('');
+
+const PLAY='<svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg>',PAUSE='<svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>';
+let uid=0;
+const block=b=>{
+ if(b.t==='p')return `<div class="body"><p>${esc(b.x)}</p></div>`;
+ if(b.t==='ul')return `<div class="body"><ul>${b.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ if(b.t==='q')return `<blockquote class="q">“${esc(b.x)}”<cite>${esc(b.who)}</cite></blockquote>`;
+ if(b.t==='img')return `<div class="gallery">${b.items.map(([f,c])=>`<figure><img src="${M+f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`;
+ if(b.t==='video')return `<figure class="video"><video src="${M+b.src}" poster="${M+b.src.replace('.mp4','-poster.jpg')}" controls playsinline preload="metadata"></video><figcaption>${esc(b.cap)}</figcaption></figure>`;
+ if(b.t==='vrow')return `<figure style="margin:0"><div class="vrow">${b.items.map(v=>`<video src="${M+v}.mp4" poster="${M+v}-poster.jpg" controls playsinline preload="metadata"></video>`).join('')}</div><figcaption>${esc(b.cap)}</figcaption></figure>`;
+ if(b.t==='links')return `<div class="links">${b.items.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>`;
+ if(b.t==='audio'){const id='a'+(uid++);let s=id.length*977+uid*131;const bars=Array.from({length:90},(_,i)=>{s=s*16807%2147483647;return `<i style="height:${18+(s/2147483647)*70+12*Math.sin(i/5)}%"></i>`}).join('');
+  return `<div class="player" data-a="${id}"><div class="ptitle">${esc(b.label)} <span>· from ${b.at} in the interview</span></div><div class="pline"><button class="pbtn" aria-label="Play">${PLAY}</button><div class="wave" role="slider" aria-label="Seek">${bars}</div><span class="time">0:00 / ${b.dur}</span></div>${b.note?`<div class="pnote">${esc(b.note)}</div>`:''}<audio src="${M+b.src}" preload="metadata"></audio></div>`}
+ return ''};
+
+const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+function wirePlayers(root){
+ root.querySelectorAll('.player').forEach(pl=>{
+  const a=pl.querySelector('audio'),btn=pl.querySelector('.pbtn'),bars=[...pl.querySelectorAll('.wave i')],tm=pl.querySelector('.time'),wave=pl.querySelector('.wave');
+  const paint=()=>{const d=a.duration||0,f=d?a.currentTime/d:0;bars.forEach((x,i)=>x.classList.toggle('on',i/bars.length<f));if(d)tm.textContent=`${fmt(a.currentTime)} / ${fmt(d)}`};
+  btn.onclick=()=>{if(a.paused){root.querySelectorAll('audio,video').forEach(o=>{if(o!==a)o.pause()});a.play().catch(()=>{})}else a.pause()};
+  a.onplay=()=>{btn.innerHTML=PAUSE;btn.classList.add('on');btn.setAttribute('aria-label','Pause')};
+  a.onpause=a.onended=()=>{btn.innerHTML=PLAY;btn.classList.remove('on');btn.setAttribute('aria-label','Play')};
+  a.ontimeupdate=paint;a.onloadedmetadata=paint;
+  wave.onclick=e=>{const r=wave.getBoundingClientRect();if(a.duration){a.currentTime=(e.clientX-r.left)/r.width*a.duration;paint()}};
+ });
+ root.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>root.querySelectorAll('audio,video').forEach(o=>{if(o!==v)o.pause()})));
+ root.querySelectorAll('.gallery img').forEach(im=>im.onclick=()=>{const lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.hidden=false});
+}
+const lb=document.getElementById('lb');lb.onclick=()=>lb.hidden=true;addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+
+const view=document.getElementById('postview'),home=document.getElementById('home');
+let lastScroll=0;
+function show(){
+ view.querySelectorAll('audio,video').forEach(o=>o.pause());
+ const m=location.hash.match(/^#post-(\d\d)$/),i=m?posts.findIndex(x=>x.n===m[1]):-1;
+ if(i<0){view.hidden=true;view.innerHTML='';home.hidden=false;window.scrollTo(0,lastScroll);return}
+ if(!home.hidden)lastScroll=window.scrollY;
+ const p=posts[i],prev=posts[i-1],next=posts[i+1];
+ home.hidden=true;view.hidden=false;
+ view.innerHTML=`<article class="band post"><div class="top"><a href="#">← All entries</a><span>${p.n} / ${pad(posts.length-1)}</span></div>
+ <h2>${esc(p.title)}</h2>
+ <div class="meta"><div class="row last"><b>${p.kind}</b><span>${p.date}</span></div></div>
+ ${p.blocks.map(block).join('')}
+ <nav class="pager">${prev?`<a href="#post-${prev.n}">← ${prev.n} ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a href="#post-${next.n}">${next.n} ${esc(next.title)} →</a>`:'<span></span>'}</nav></article>`;
+ window.scrollTo(0,0);wirePlayers(view);
+}
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
