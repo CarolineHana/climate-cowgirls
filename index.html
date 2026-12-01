@@ -88,7 +88,7 @@ figcaption{font-size:14px;margin-top:6px}
 <div id="home">
   <header class="band">
     <h1>Climate<br>Cowgirls</h1>
-    <p class="tag">A working log of Rifaa and Caroline's thesis on how the building knowledge Gilgit-Baltistan already holds can reach the people who rebuild after floods.<small>(Also a place for field recordings, footage and things we don't want to forget)</small></p>
+    <p class="tag">An ongoing blog by the climate cowgirls, Rifaa and Caroline, in the second year of their master's, doing their thesis on how the building knowledge North Pakistan already holds can be kept alive after climate disasters and floods.<small>MDE class of 2027</small></p>
   </header>
   <main class="band"><div class="grid" id="grid"></div></main>
 </div>
@@ -200,6 +200,14 @@ const posts=[
   {t:'img',items:[['akdc-looking.jpg','At the light table'],['akdc-loupe.jpg','Slides from the Aga Khan Program'],['akdc-lighttable.jpg','Slides and their paper field logs']]},
   P('We saw many projects from a studio class sponsored by the GSD and MIT in the 1980s, and slides from student thesis work purely on building in the north. None of it was digitized, and all the logs were on paper with field notes. We were able to get the images digitized, but the records and their descriptions still had to be labelled and transcribed by hand.'),
   {t:'video',src:'digitizing-archive.mp4',cap:'Matching slides to their handwritten records.'}]},
+{kind:'Interview',title:'Go as storytellers',date:'Nov 20, 2026',place:'',
+ desc:'Pervez Ali of ClimateWatch Pakistan on undocumented knowledge, early warning systems that stopped working, and how to listen in Ghizer.',plate:{say:'90% of indigenous knowledge is undocumented.',plain:true},
+ blocks:[P('Pervez is from Ghizer district, the same as Didar, and lost his home in the 2010 floods. He has worked with communities across Gilgit-Baltistan for three years through ClimateWatch Pakistan, whose regional ambassadors and policy advisers mostly come from those communities. He is starting a PhD and plans to spend summer 2027 in the region.'),
+  P('He estimates that 90% of indigenous knowledge is undocumented, and that it is best preserved through structures rather than interviews. An ancient water-powered grain mill is only understood today because the building survived. For him, adaptation is an experience, not a project outcome.'),
+  L(['A $35M early warning project installed 280 systems; about 60 still work. There were no maintenance clauses and no independent monitoring.','When dust blocked one sensor, the system never triggered and the community stopped trusting it. Another time, a shepherd spotted a glacial flood by eye at night and saved the village.','In 2022 an 80-year-old woman stopped a training on the road to explain avalanche safe zones. Someone who has seen 80 avalanches knows more than the trainer.','Native trees with dense roots now hold a riverbank where modern methods failed, four years on.']),
+  P('He told us about the Awami Action Committees, people-led groups organised by district and tehsil, funded through conservation hunting permits and tourism, and meeting every year across districts to share knowledge in person. They are not connected to the formal disaster management system, and he thinks linking them would have a big impact. Women are barely represented.'),
+  P('His advice for January: skip the touristy parts of central Hunza, where people are used to answering researchers, and go to Ghizer and the Phandar valley. Don\'t introduce yourselves as researchers. Go as storytellers, meet people where they already are, and help them with their work rather than bringing them to a workshop.'),
+  {t:'note',x:'From our notes on the call, not a transcript.'}]},
 {kind:'Interview',title:'Who told you which story?',date:'Nov 20, 2026',place:'Harvard GSD',
  desc:'Hanif Kara, Professor of Architectural Technology, on carrying structural evidence without flattening the cultural knowledge beside it.',plate:{say:'Look at the future through history.'},
  blocks:[P('We asked Hanif to push on the engineering side: whether a record like ours can carry real structural evidence without flattening the cultural knowledge next to it, and where he has seen conservation practice get that balance right or wrong.'),
@@ -244,7 +252,7 @@ const waveSvg=seed=>{let s=seed,b='';for(let i=0;i<40;i++){s=s*16807%2147483647;
 const plate=(p,i)=>{const k=p.plate;
  if(k.img)return `<div class="plate"><img src="${M+k.img}" alt="" loading="lazy">${/Prototype|Exhibit|Archive/.test(p.kind)&&p.blocks.some(b=>b.t==='video')?'<span class="badge">Video</span>':''}</div>`;
  if(k.who)return `<div class="plate">${waveSvg(7+i*31)}<span class="badge">Audio</span><span class="who">${esc(k.who)}</span></div>`;
- return `<div class="plate"><div class="say">“${esc(k.say)}”</div></div>`};
+ return `<div class="plate"><div class="say">${k.plain?esc(k.say):`“${esc(k.say)}”`}</div></div>`};
 
 document.getElementById('grid').innerHTML=posts.map((p,i)=>i).reverse().map(i=>{const p=posts[i];return `<a class="entry" href="#post-${p.n}">
  <p class="num">${p.n}</p>
@@ -263,6 +271,7 @@ const block=b=>{
  if(b.t==='img')return `<div class="gallery">${b.items.map(([f,c])=>`<figure><img src="${M+f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`;
  if(b.t==='video')return `<figure class="video"><video src="${M+b.src}" poster="${M+b.src.replace('.mp4','-poster.jpg')}" controls playsinline preload="metadata"></video><figcaption>${esc(b.cap)}</figcaption></figure>`;
  if(b.t==='vrow')return `<figure style="margin:0"><div class="vrow">${b.items.map(v=>`<video src="${M+v}.mp4" poster="${M+v}-poster.jpg" controls playsinline preload="metadata"></video>`).join('')}</div><figcaption>${esc(b.cap)}</figcaption></figure>`;
+ if(b.t==='note')return `<p class="pnote">${esc(b.x)}</p>`;
  if(b.t==='links')return `<div class="links">${b.items.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>`;
  if(b.t==='audio'){const id='a'+(uid++);let s=id.length*977+uid*131;const bars=Array.from({length:90},(_,i)=>{s=s*16807%2147483647;return `<i style="height:${18+(s/2147483647)*70+12*Math.sin(i/5)}%"></i>`}).join('');
   return `<div class="player" data-a="${id}"><div class="ptitle">${esc(b.label)} <span>· from ${b.at} in the interview</span></div><div class="pline"><button class="pbtn" aria-label="Play">${PLAY}</button><div class="wave" role="slider" aria-label="Seek">${bars}</div><span class="time">0:00 / ${b.dur}</span></div>${b.note?`<div class="pnote">${esc(b.note)}</div>`:''}<audio src="${M+b.src}" preload="metadata"></audio></div>`}
